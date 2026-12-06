@@ -1,0 +1,126 @@
+<div class="report-header">
+  <h1>Profit & Loss</h1>
+  <button type="button" class="btn btn-outline-secondary no-print" data-print-report>
+    <i class="bi bi-printer"></i> Print
+  </button>
+</div>
+
+<div class="print-header print-only">
+  <div class="print-header__brand">
+    <img src="/public/images/logo.png" alt="BlueRyno Fencing" />
+  </div>
+  <div class="print-header__name">BlueRyno Fencing</div>
+  <div class="print-header__meta">Cypress, TX 77433 • Phone: (281) 914-0946 • Email: Bluerhinofence@icloud.com</div>
+  <div class="print-header__title">Profit & Loss</div>
+  <div class="print-header__period">Period: <%= from %> to <%= to %></div>
+</div>
+
+<div class="report-actions no-print">
+  <div class="report-actions__group">
+    <a class="btn btn-outline-secondary" href="/reports/pnl?preset=this-month">This Month</a>
+    <a class="btn btn-outline-secondary" href="/reports/pnl?preset=last-month">Last Month</a>
+    <a class="btn btn-outline-secondary" href="/reports/pnl?preset=this-year">This Year</a>
+    <a class="btn btn-outline-secondary" href="/reports/pnl?preset=last-year">Last Year</a>
+  </div>
+</div>
+
+<form method="GET" action="/reports/pnl" class="card report-filter">
+  <label>From</label>
+  <input name="from" type="date" value="<%= from %>" />
+
+  <label>To</label>
+  <input name="to" type="date" value="<%= to %>" />
+
+  <button type="submit">Run</button>
+
+  <p class="muted">
+    Shows income and expenses between the selected dates, and calculates your profit
+    (Income minus Expenses).
+  </p>
+</form>
+
+<div class="grid">
+  <div class="card">
+    <h2>Income</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Account</th>
+          <th style="text-align:right;">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% lines.filter(l => l.accountType === 'INCOME').forEach(l => { %>
+          <tr>
+            <td><%= l.accountCode %></td>
+            <td><%= l.accountName %></td>
+            <td style="text-align:right;">
+              $<%= l.net.toFixed(2) %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">Total Income</th>
+          <th style="text-align:right;">
+            $<%= incomeTotal.toFixed(2) %>
+          </th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Expenses</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Account</th>
+          <th style="text-align:right;">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% lines.filter(l => l.accountType === 'EXPENSE').forEach(l => { %>
+          <tr>
+            <td><%= l.accountCode %></td>
+            <td><%= l.accountName %></td>
+            <td style="text-align:right;">
+              $<%= l.net.toFixed(2) %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">Total Expenses</th>
+          <th style="text-align:right;">
+            $<%= expenseTotal.toFixed(2) %>
+          </th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2 style="margin-top:24px;">Summary</h2>
+    <table>
+      <tbody>
+        <tr>
+          <th>Total Income</th>
+          <td style="text-align:right;">$<%= incomeTotal.toFixed(2) %></td>
+        </tr>
+        <tr>
+          <th>Total Expenses</th>
+          <td style="text-align:right;">$<%= expenseTotal.toFixed(2) %></td>
+        </tr>
+        <tr>
+          <th>Profit (Income - Expenses)</th>
+          <td style="text-align:right;">
+            $<%= profit.toFixed(2) %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<h1>Edit Paystub</h1>
+
+<form method="POST" action="/payroll/<%= paystub.id %>/edit" class="card form-card">
+  <label>Employee Name</label>
+  <input
+    name="employeeName"
+    value="<%= paystub.Employee ? paystub.Employee.name : '' %>"
+    required
+  />
+
+  <label>Role (optional)</label>
+  <input
+    name="role"
+    value="<%= paystub.Employee && paystub.Employee.role ? paystub.Employee.role : '' %>"
+  />
+
+  <label>Pay Date</label>
+  <input
+    name="payDate"
+    type="date"
+    value="<%= paystub.payDate %>"
+    required
+  />
+
+  <label>Gross Pay</label>
+  <input
+    name="grossPay"
+    type="number"
+    step="0.01"
+    value="<%= paystub.grossPay %>"
+    required
+  />
+
+  <label>Net Pay</label>
+  <input
+    name="netPay"
+    type="number"
+    step="0.01"
+    value="<%= paystub.netPay %>"
+    required
+  />
+
+  <label>Notes (optional)</label>
+  <input
+    name="notes"
+    value="<%= paystub.notes || '' %>"
+  />
+
+  <button type="submit">Save Changes</button>
+</form>
+
+<p><a href="/payroll">Back to Payroll</a></p>

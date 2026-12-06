@@ -1,0 +1,59 @@
+<h1>Invoices</h1>
+<a href="/invoices/new" class="btn btn-primary">+ Add Invoice</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>Invoice #</th>
+      <th>Customer</th>
+      <th>Issued</th>
+      <th>Due</th>
+      <th>Status</th>
+      <th>Amount</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% invoices.forEach(i => { %>
+      <tr>
+        <td><%= i.invoiceNo %></td>
+        <td>
+          <% if (i.Customer) { %>
+            <a href="/invoices/customer/<%= i.Customer.id %>">
+              <%= i.Customer.name %>
+            </a>
+          <% } else { %>
+            -
+          <% } %>
+        </td>
+        <td><%= i.issuedDate %></td>
+        <td>
+          <% let dueIso = null; %>
+          <% if (i.dueDate) { %>
+            <% if (typeof i.dueDate === "string") { %>
+              <% dueIso = i.dueDate.slice(0, 10); %>
+            <% } else { %>
+              <% dueIso = new Date(i.dueDate).toISOString().slice(0, 10); %>
+            <% } %>
+          <% } %>
+          <%= i.dueDate || '-' %>
+          <% if (dueIso && typeof todayIso !== "undefined") { %>
+            <% if (dueIso === todayIso) { %>
+              <span class="due-today">Due Today</span>
+            <% } else if (dueIso < todayIso) { %>
+              <span class="due-overdue">Overdue</span>
+            <% } %>
+          <% } %>
+        </td>
+        <td><%= i.status %></td>
+        <td>$<%= i.amount %></td>
+        <td>
+          <div class="list-actions">
+            <a href="/invoices/<%= i.id %>">View</a>
+            <a href="/invoices/<%= i.id %>/edit">Edit</a>
+          </div>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

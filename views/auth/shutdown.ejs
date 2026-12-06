@@ -1,0 +1,27 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <% if (mode === "stopping") { %>
+            <h2 class="mb-3">Stopping Server</h2>
+            <p class="muted mb-2">You have been logged out.</p>
+            <p class="mb-4">Time: <strong><%= stoppedAt %></strong></p>
+            <p class="muted">
+              The server will stop in a few seconds.
+            </p>
+          <% } else { %>
+            <h2 class="mb-3">Server Stopped</h2>
+            <p class="muted mb-2">You have been logged out.</p>
+            <p class="mb-4">Time: <strong><%= stoppedAt %></strong></p>
+          <% } %>
+          <p class="muted">
+            To log in again, start the server on this computer and visit:
+            <br>
+            <strong>http://localhost:5000/login</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

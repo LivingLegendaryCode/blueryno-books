@@ -1,0 +1,498 @@
+/* ==========================================================
+   BlueRyno Books - Core App Styles
+   ========================================================== */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    --bg-light: #f8f9fa;
+    --text-dark: #2d3436;
+    --muted-text: #4b5563;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.5;
+}
+
+.muted {
+    color: var(--muted-text);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 0.35rem 0 0.35rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #e1e5ea;
+    border-radius: 10px;
+    background: #fff;
+}
+
+form.card {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.delete-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.delete-inline input {
+    width: 220px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.75rem 0.6rem;
+    border-bottom: 1px solid #eef1f4;
+}
+
+thead th {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: #8b95a1;
+    background: #f8f9fb;
+}
+
+.topbar {
+    background: var(--primary-gradient);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.topbar-logo {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px;
+}
+
+.topbar strong {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.topbar .muted {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.main-nav {
+    background: white;
+    padding: 0.8rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    border-radius: 0 0 15px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.main-nav a {
+    color: #636e72;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    border-radius: 8px;
+    margin-right: 10px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.main-nav a .nav-desc {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #2d3436;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    width: 200px;
+    z-index: 1000;
+    font-weight: 400;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    margin-top: 5px;
+}
+
+.main-nav a:hover .nav-desc {
+    display: block;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background: rgba(118, 75, 162, 0.1);
+    color: #764ba2;
+    transform: translateY(-2px);
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 1.5rem;
+}
+
+.btn-primary {
+    background: var(--secondary-gradient);
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(37, 117, 252, 0.4);
+}
+
+.table thead th {
+    background: #f1f3f5;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #b2bec3;
+    border: none;
+    padding: 1.2rem;
+}
+
+.table td {
+    padding: 1.2rem;
+    vertical-align: middle;
+}
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+/* Dashboard Specifics */
+.summary-card {
+    background: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.summary-card h3 {
+    font-size: 0.9rem;
+    color: #b2bec3;
+    margin-bottom: 0.5rem;
+}
+
+.summary-card .amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2d3436;
+}
+
+.summary-card.profit .amount {
+    color: #00b894;
+}
+
+.summary-card.expense .amount {
+    color: #d63031;
+}
+
+.report-filter {
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.paystub-form {
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #eef1f4;
+}
+
+.paystub-form button {
+    justify-self: start;
+}
+
+.paystub-form .muted {
+    margin-top: 0.5rem;
+}
+
+.expense-form {
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #eef1f4;
+}
+
+.expense-form button {
+    justify-self: start;
+}
+
+.expense-form .muted {
+    margin-top: 0.5rem;
+}
+
+.form-card {
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #eef1f4;
+}
+
+.form-card button {
+    justify-self: start;
+}
+
+.ownerdraw-form {
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #eef1f4;
+}
+
+.ownerdraw-form button {
+    justify-self: start;
+}
+
+.ownerdraw-form .muted {
+    margin-top: 0.5rem;
+}
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.report-actions__group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.logout-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.75rem;
+}
+
+.backup-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.list-actions {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.list-actions a,
+.list-actions button {
+    font-size: 0.9rem;
+}
+
+@media print {
+    .topbar,
+    .main-nav,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: #000;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+}
+
+.print-only {
+    display: none;
+}
+
+.print-header {
+    border-bottom: 2px solid #111;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.print-header__brand img {
+    width: 96px;
+    height: 96px;
+    width: auto;
+    display: block;
+    margin: 0 auto 0.5rem;
+}
+
+.print-header__name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.print-header__meta {
+    color: #444;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+}
+
+.print-header__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+.print-header__period {
+    color: #444;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+}
+
+.payslip-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.payslip-brand img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.invoice-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.invoice-brand img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.due-today {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    background: #d63031;
+    border-radius: 6px;
+}
+
+.due-overdue {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    background: #b00020;
+    border-radius: 6px;
+}
+
+.receipt-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.receipt-form input[type="file"] {
+    max-width: 320px;
+}

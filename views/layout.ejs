@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= APP_NAME %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+<div style="text-align:center;padding:8px;background:#fff0cc;color:#263c35">Portfolio demo · Use fictional business data only.</div>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="/public/images/logo.png" alt="BlueRyno Fencing" class="topbar-logo" />
+      <div>
+        <strong><%= APP_NAME %></strong>
+        <span class="muted">• BlueRyno Fencing • Local Office</span>
+      </div>
+    </div>
+
+    <div>
+      <% if (user) { %>
+        <span class="muted">Signed in as <%= user.name %> (<%= user.role %>)</span>
+        <span class="muted">• <%= (typeof now !== 'undefined' && now) ? now : '' %></span>
+        <form method="POST" action="/logout" class="logout-form">
+          <label class="backup-toggle">
+            <input type="checkbox" name="backupBeforeLogout" />
+            Backup before logout (daily)
+          </label>
+          <button type="submit">Logout</button>
+        </form>
+      <% } %>
+    </div>
+  </header>
+
+  <% if (user) { %>
+    <nav class="main-nav">
+      <a href="/dashboard">
+        <i class="bi bi-speedometer2"></i> Dashboard
+        <span class="nav-desc">High-level snapshot of everything (cash flow, recent invoices, expenses, quick stats)</span>
+      </a>
+      <a href="/invoices">
+        <i class="bi bi-file-earmark-text"></i> Invoices
+        <span class="nav-desc">Money coming in (create, view, paid/unpaid status)</span>
+      </a>
+      <a href="/expenses">
+        <i class="bi bi-cart-dash"></i> Expenses
+        <span class="nav-desc">Money going out (materials, fuel, tools, misc costs)</span>
+      </a>
+      <a href="/payroll">
+        <i class="bi bi-people"></i> Payroll
+        <span class="nav-desc">Paying people (employee payments, wages, history)</span>
+      </a>
+      <a href="/owner-draw">
+        <i class="bi bi-wallet2"></i> Owner Draw
+        <span class="nav-desc">Owner-only withdrawals (kept separate from payroll for clarity)</span>
+      </a>
+      <a href="/reports/pnl">
+        <i class="bi bi-graph-up-arrow"></i> P&L
+        <span class="nav-desc">Performance view (income vs expenses over time)</span>
+      </a>
+      <a href="/reports/balance-sheet">
+        <i class="bi bi-bank"></i> Balance Sheet
+        <span class="nav-desc">Financial position (assets, liabilities, equity)</span>
+      </a>
+      <% if (user.role === 'OWNER') { %>
+        <a href="/reports/audit-log">
+          <i class="bi bi-shield-lock"></i> Audit Log
+          <span class="nav-desc">System accountability (who changed what, when—admin-level)</span>
+        </a>
+      <% } %>
+    </nav>
+  <% } %>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <!-- Global app JS (print buttons, etc.) -->
+  <script src="/public/app.js"></script>
+</body>
+</html>

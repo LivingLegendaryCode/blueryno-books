@@ -1,0 +1,59 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Receipt Inbox</h1>
+  <a href="/dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<% const receiptStatus = (typeof receipt !== "undefined") ? receipt : null; %>
+<% const receiptErr = (typeof receiptError !== "undefined") ? receiptError : null; %>
+<% if (receiptStatus === "uploaded") { %>
+  <div class="alert alert-success">Receipt uploaded.</div>
+<% } %>
+<% if (receiptStatus === "deleted") { %>
+  <div class="alert alert-success">Receipt deleted.</div>
+<% } %>
+<% if (receiptErr === "missing") { %>
+  <div class="alert alert-danger">Please choose a receipt file.</div>
+<% } %>
+
+<div class="card shadow-sm border-0">
+  <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+    <h5 class="mb-0 fw-bold">All Receipts</h5>
+    <span class="text-muted small"><%= receipts.length %> file(s)</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr>
+            <th class="border-0 text-muted small text-uppercase px-4">Uploaded</th>
+            <th class="border-0 text-muted small text-uppercase px-4">File</th>
+            <th class="border-0 text-muted small text-uppercase px-4">Type</th>
+            <th class="border-0 text-muted small text-uppercase px-4 text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!receipts || receipts.length === 0) { %>
+            <tr>
+              <td colspan="4" class="text-center py-4 text-muted">No receipts yet.</td>
+            </tr>
+          <% } else { %>
+            <% receipts.forEach(r => { %>
+              <tr>
+                <td class="px-4 text-muted"><%= r.uploadedAt ? r.uploadedAt.slice(0, 10) : "-" %></td>
+                <td class="px-4 fw-bold text-dark"><%= r.originalName || "Receipt" %></td>
+                <td class="px-4 text-muted"><%= (r.originalName || "").split(".").pop().toUpperCase() || "-" %></td>
+                <td class="px-4 text-end">
+                  <a class="btn btn-sm btn-outline-primary" href="<%= r.filePath %>" target="_blank" rel="noopener">View</a>
+                  <a class="btn btn-sm btn-outline-secondary" href="<%= r.filePath %>" download>Download</a>
+                  <form method="POST" action="/receipts/<%= r.id %>/delete" style="display:inline;" onsubmit="return confirm('Delete this receipt?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

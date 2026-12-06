@@ -1,0 +1,18 @@
+<h1>Edit Owner Draw</h1>
+
+<form action="/owner-draw/edit/<%= draw.id %>" method="POST" class="card form-card">
+  <div class="mb-3">
+    <label class="form-label">Date</label>
+    <input type="date" name="drawDate" class="form-control" value="<%= draw.drawDate %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Amount</label>
+    <input type="number" name="amount" class="form-control" step="0.01" value="<%= draw.amount %>" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control"><%= draw.notes %></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Update Draw</button>
+  <a href="/owner-draw" class="btn btn-link">Cancel</a>
+</form>

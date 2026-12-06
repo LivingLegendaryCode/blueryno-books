@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+uploads/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.log
+*.docx
+*.csv
+.DS_Store
+__MACOSX/

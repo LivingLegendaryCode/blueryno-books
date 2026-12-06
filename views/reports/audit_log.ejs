@@ -1,0 +1,32 @@
+<h1>Audit Log</h1>
+
+<div class="card shadow mt-4">
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>User</th>
+          <th>Action</th>
+          <th>Entity</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% logs.forEach(log => { %>
+          <tr>
+            <td><%= log.createdAt.toLocaleString() %></td>
+            <td><%= log.User ? log.User.name : 'System' %></td>
+            <td>
+              <span class="badge <%= log.action === 'DELETE' ? 'bg-danger' : (log.action === 'CREATE' ? 'bg-success' : 'bg-primary') %>">
+                <%= log.action %>
+              </span>
+            </td>
+            <td><%= log.entity %></td>
+            <td><%= log.details %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

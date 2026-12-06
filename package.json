@@ -1,0 +1,26 @@
+{
+  "name": "blueryno-books",
+  "version": "0.1.0",
+  "description": "BlueRyno Books - local office accounting tracker (expenses, income/invoices, payments) with ledger-first design",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "seed": "node server.js --seed",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-sqlite3": "^0.9.15",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.17.3",
+    "helmet": "^7.1.0",
+    "multer": "^2.0.2",
+    "sequelize": "^6.37.3",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,44 @@
+<div class="invoice-actions no-print">
+  <button type="button" data-print-invoice>Print Invoice</button>
+  <a
+    href="mailto:?subject=Invoice%20<%= invoice.invoiceNo %>&body=Invoice%20amount:%20$<%= invoice.amount %>"
+    target="_blank"
+  >
+    Email Invoice
+  </a>
+  <a href="/invoices">Back to Invoices</a>
+</div>
+
+<div class="card">
+  <div class="invoice-brand">
+    <img src="/public/images/logo.png" alt="BlueRyno Fencing" />
+    <div>
+      <h2>BlueRyno Fencing</h2>
+      <p class="muted">Cypress, TX 77433 • Phone: (281) 914-0946 • Email: Bluerhinofence@icloud.com</p>
+      <p class="muted">Invoice <strong><%= invoice.invoiceNo %></strong></p>
+    </div>
+  </div>
+  <p class="muted">Internal Invoice View (print or save as PDF from your browser)</p>
+
+  <hr />
+
+  <p><strong>Customer:</strong> <%= invoice.Customer ? invoice.Customer.name : '-' %></p>
+  <p><strong>Issued Date:</strong> <%= invoice.issuedDate %></p>
+  <p><strong>Due Date:</strong> <%= invoice.dueDate || '-' %></p>
+  <p><strong>Status:</strong> <%= invoice.status %></p>
+
+  <hr />
+
+  <h3>Amount Due</h3>
+  <p style="font-size: 1.5rem;"><strong>$<%= invoice.amount %></strong></p>
+
+</div>
+
+<p class="muted">
+  To save as PDF, use your browser's Print menu and choose "Save as PDF".
+</p>
+
+<p>
+  <a href="/invoices/<%= invoice.id %>/edit">Edit Invoice</a> |
+  <a href="/invoices">Back to Invoices</a>
+</p>

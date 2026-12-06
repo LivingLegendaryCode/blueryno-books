@@ -1,0 +1,52 @@
+<h1>Payroll</h1>
+
+<form method="GET" action="/payroll" class="card small-form">
+  <label>Filter by employee</label>
+  <select name="employeeId" onchange="this.form.submit()">
+    <option value="">All employees</option>
+    <% employees.forEach(emp => { %>
+      <option
+        value="<%= emp.id %>"
+        <%= String(selectedEmployeeId) === String(emp.id) ? 'selected' : '' %>
+      >
+        <%= emp.name %>
+      </option>
+    <% }) %>
+  </select>
+  <p class="muted">
+    Choose an employee to see only their paystubs. Clear the selection to see all.
+  </p>
+</form>
+
+<a href="/payroll/new" class="btn btn-primary">+ Add Paystub</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Employee</th>
+      <th>Gross Pay</th>
+      <th>Net Pay</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% paystubs.forEach(p => { %>
+      <tr>
+        <td><%= p.payDate %></td>
+        <td><%= p.Employee ? p.Employee.name : '-' %></td>
+        <td>$<%= p.grossPay %></td>
+        <td>$<%= p.netPay %></td>
+        <td>
+          <div class="list-actions">
+            <a href="/payroll/payslip/<%= p.id %>">View / Print</a>
+            <a href="/payroll/<%= p.id %>/edit">Edit</a>
+            <form method="POST" action="/payroll/<%= p.id %>/delete" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

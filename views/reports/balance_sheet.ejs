@@ -1,0 +1,126 @@
+<div class="report-header">
+  <h1>Balance Sheet</h1>
+  <button type="button" class="btn btn-outline-secondary no-print" data-print-report>
+    <i class="bi bi-printer"></i> Print
+  </button>
+</div>
+
+<div class="print-header print-only">
+  <div class="print-header__brand">
+    <img src="/public/images/logo.png" alt="BlueRyno Fencing" />
+  </div>
+  <div class="print-header__name">BlueRyno Fencing</div>
+  <div class="print-header__meta">Cypress, TX 77433 • Phone: (281) 914-0946 • Email: Bluerhinofence@icloud.com</div>
+  <div class="print-header__title">Balance Sheet</div>
+  <div class="print-header__period">As of: <%= asOf %></div>
+</div>
+
+<div class="report-actions no-print">
+  <div class="report-actions__group">
+    <a class="btn btn-outline-secondary" href="/reports/balance-sheet?preset=today">Today</a>
+    <a class="btn btn-outline-secondary" href="/reports/balance-sheet?preset=end-last-month">End Last Month</a>
+    <a class="btn btn-outline-secondary" href="/reports/balance-sheet?preset=end-last-year">End Last Year</a>
+  </div>
+</div>
+
+<form method="GET" action="/reports/balance-sheet" class="card report-filter">
+  <label>As of date</label>
+  <input name="asOf" type="date" value="<%= asOf %>" />
+  <button type="submit">Run</button>
+  <p class="muted">
+    Shows balances for Assets, Liabilities, and Equity accounts as of the selected date.
+  </p>
+</form>
+
+<div class="grid">
+  <div class="card">
+    <h2>Assets</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Account</th>
+          <th style="text-align:right;">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% assetLines.forEach(l => { %>
+          <tr>
+            <td><%= l.accountCode %></td>
+            <td><%= l.accountName %></td>
+            <td style="text-align:right;">$<%= l.balance.toFixed(2) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">Total Assets</th>
+          <th style="text-align:right;">$<%= assetsTotal.toFixed(2) %></th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Liabilities</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Account</th>
+          <th style="text-align:right;">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% liabilityLines.forEach(l => { %>
+          <tr>
+            <td><%= l.accountCode %></td>
+            <td><%= l.accountName %></td>
+            <td style="text-align:right;">$<%= l.balance.toFixed(2) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">Total Liabilities</th>
+          <th style="text-align:right;">$<%= liabilitiesTotal.toFixed(2) %></th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2 style="margin-top:24px;">Equity</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Account</th>
+          <th style="text-align:right;">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% equityLines.forEach(l => { %>
+          <tr>
+            <td><%= l.accountCode %></td>
+            <td><%= l.accountName %></td>
+            <td style="text-align:right;">$<%= l.balance.toFixed(2) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">Total Equity</th>
+          <th style="text-align:right;">$<%= equityTotal.toFixed(2) %></th>
+        </tr>
+        <tr>
+          <th colspan="2">Total Liabilities + Equity</th>
+          <th style="text-align:right;">$<%= totalLiabEquity.toFixed(2) %></th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<p class="muted">
+  Note: This is a basic Balance Sheet. It shows account balances as-of the date, but does not yet
+  roll Profit & Loss into a Retained Earnings line like full year-end closing.
+</p>

@@ -1,0 +1,37 @@
+<h1>Edit Expense</h1>
+
+<form method="POST" action="/expenses/<%= expense.id %>/edit" class="card form-card">
+  <label>Vendor</label>
+  <input
+    name="vendorName"
+    value="<%= expense.Vendor ? expense.Vendor.name : '' %>"
+    required
+  />
+
+  <label>Date</label>
+  <input
+    name="expenseDate"
+    type="date"
+    value="<%= expense.expenseDate %>"
+    required
+  />
+
+  <label>Amount</label>
+  <input
+    name="amount"
+    type="number"
+    step="0.01"
+    value="<%= expense.amount %>"
+    required
+  />
+
+  <label>Description</label>
+  <input
+    name="description"
+    value="<%= expense.description || '' %>"
+  />
+
+  <button type="submit">Save Changes</button>
+</form>
+
+<p><a href="/expenses">Back to Expenses</a></p>

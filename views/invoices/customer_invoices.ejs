@@ -1,0 +1,50 @@
+<div class="report-header">
+  <h1>Customer Statement</h1>
+  <button type="button" class="btn btn-outline-secondary no-print" data-print-report>
+    <i class="bi bi-printer"></i> Print
+  </button>
+</div>
+
+<div class="print-header print-only">
+  <div class="print-header__brand">
+    <img src="/public/images/logo.png" alt="BlueRyno Fencing" />
+  </div>
+  <div class="print-header__name">BlueRyno Fencing</div>
+  <div class="print-header__meta">Cypress, TX 77433 • Phone: (281) 914-0946 • Email: Bluerhinofence@icloud.com</div>
+  <div class="print-header__title">Statement for <%= customer.name %></div>
+  <div class="print-header__period">As of: <%= new Date().toISOString().slice(0, 10) %></div>
+</div>
+
+<h2>Invoices for <%= customer.name %></h2>
+
+<p class="muted">
+  Print this page from your browser to get a list of all invoices for this customer.
+</p>
+
+<p><strong>Total Invoiced:</strong> $<%= Number((typeof totalInvoiced !== "undefined" && totalInvoiced) ? totalInvoiced : 0).toFixed(2) %></p>
+<p><strong>Total Unpaid:</strong> $<%= Number((typeof totalUnpaid !== "undefined" && totalUnpaid) ? totalUnpaid : 0).toFixed(2) %></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Invoice #</th>
+      <th>Issued</th>
+      <th>Due</th>
+      <th>Status</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% invoices.forEach(i => { %>
+      <tr>
+        <td><a href="/invoices/<%= i.id %>"><%= i.invoiceNo %></a></td>
+        <td><%= i.issuedDate %></td>
+        <td><%= i.dueDate || '-' %></td>
+        <td><%= i.status %></td>
+        <td>$<%= i.amount %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<p><a href="/invoices">Back to all invoices</a></p>
